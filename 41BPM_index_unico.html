@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14231b">
+<title>41° BPM | Nova Geração RJ — MTA</title>
+<style>
+:root{--red:#8d1724;--green:#174b35;--gold:#d8b45c;--dark:#101a14;--paper:#f7f5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--dark);color:#fff;font-family:Arial,sans-serif}
+header{padding:15px max(16px,calc((100% - 980px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #d8b45c66}
+.brand{display:flex;align-items:center;gap:12px;font-weight:bold}.crest{border:2px solid var(--gold);border-radius:12px;padding:12px;color:var(--gold)}
+button{padding:12px 16px;border:0;border-radius:9px;background:var(--red);color:#fff;font-weight:bold;cursor:pointer;margin:3px}
+button.gold{background:var(--gold);color:#171b15}button.alt{background:#2b4033;border:1px solid #d8b45c66;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:980px;margin:auto;padding:24px 15px}
+.hero{padding:clamp(28px,6vw,65px);border:1px solid #d8b45c66;border-radius:20px;background:linear-gradient(110deg,#101714f2,#174b35bb)}
+.hero h1{font-size:clamp(38px,7vw,65px);margin:15px 0}.goldtxt{color:var(--gold);letter-spacing:2px;font-weight:bold}
+.muted{color:#c6d0c8;line-height:1.6}.panel{background:var(--paper);color:#17221b;padding:clamp(18px,4vw,30px);border-radius:17px;margin-top:22px}
+.panel h2{color:var(--green)}.hidden{display:none!important}label{display:block;font-weight:bold;margin:13px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #b9c4ba;border-radius:8px;font:inherit;background:#fff;color:#111}
+textarea{min-height:85px;resize:vertical}.q{padding:9px 0;border-bottom:1px solid #dce2dc}
+.notice{padding:12px;border-radius:9px;background:#e6eee6;color:#25452e;margin:12px 0;overflow-wrap:anywhere}.error{background:#f8e1e1;color:#781720}
+.item{padding:14px;background:#e9eee9;border-radius:10px;margin:10px 0;color:#1c2b21;overflow-wrap:anywhere}
+.progress{height:7px;background:#ddd;border-radius:8px;margin:15px 0}.progress span{display:block;height:100%;width:50%;background:var(--green);transition:width .2s}
+footer{text-align:center;color:#aab7ae;padding:30px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+small.note{display:block;color:#6c756e;line-height:1.5;margin-top:12px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.wrap{padding:16px 12px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="crest">41</div><div>41° BPM<br><small>NOVA GERAÇÃO RJ — MTA</small></div></div>
+<nav><button class="alt" onclick="showPage('home')">INÍCIO</button><button onclick="showPage('login')">LOGIN ADMIN</button></nav></header>
+<main class="wrap">
+<section id="home"><div class="hero"><div class="goldtxt">RECRUTAMENTO • 41° BPM</div><h1>Nova Geração RJ</h1><p class="muted">Formulário de recrutamento do 41° BPM no MTA. Preencha todas as informações com atenção. Sua inscrição será encaminhada para análise da administração.</p><button class="gold" onclick="showPage('form')">PREENCHER FORMULÁRIO</button></div><p class="muted">O envio da inscrição não garante aprovação. Aguarde a análise da administração.</p></section>
+
+<section id="setup" class="panel hidden"><h2>Configuração inicial do Fundador</h2><p>Crie o primeiro acesso administrativo. Guarde a senha em local seguro.</p><form id="setupForm"><label>Nome</label><input name="name" required value="Fundador"><label>Usuário</label><input name="username" required minlength="3" value="daselva"><label>Senha (mínimo 12 caracteres)</label><input name="password" type="password" minlength="12" required><button class="gold">CRIAR ACESSO DO FUNDADOR</button></form><div id="setupMsg"></div></section>
+
+<section id="login" class="panel hidden"><h2>Login administrativo</h2><div id="loginMsg"></div><form id="loginForm"><label>Usuário</label><input name="username" autocomplete="username" required><label>Senha</label><input name="password" type="password" autocomplete="current-password" required><button class="gold">ENTRAR NO PAINEL</button></form><small class="note">O acesso é salvo somente neste navegador/dispositivo.</small></section>
+
+<section id="form" class="panel hidden"><h2>Formulário de inscrição</h2><div class="progress"><span id="progressBar"></span></div>
+<form id="applicationForm">
+<div id="step1"><h3>ABA 1 — DADOS PESSOAIS</h3>
+<div class="q"><label>1. Qual é o seu nome?</label><input name="nome" required></div>
+<div class="q"><label>2. Qual é o seu nickname no MTA?</label><input name="nickname" required></div>
+<div class="q"><label>3. Qual é o seu usuário no Discord?</label><input name="discord" required></div>
+<div class="q"><label>4. Qual é o seu endereço de e-mail?</label><input name="email" type="email" required></div>
+<div class="q"><label>5. Qual é a sua faixa etária?</label><select name="faixa" required><option value="">Selecione</option><option>Menos de 13 anos</option><option>13 a 15 anos</option><option>16 a 17 anos</option><option>18 anos ou mais</option></select></div>
+<div class="q"><label>6. Você já participou de alguma organização policial no MTA?</label><textarea name="experiencia" required></textarea></div>
+<div class="q"><label>7. Possui experiência em interpretação de personagens (RP)?</label><select name="rp" required><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Tenho pouca experiência</option></select></div>
+<div class="q"><label>8. Por que deseja ingressar no 41° BPM?</label><textarea name="motivo" required></textarea></div></div>
+<div id="step2" class="hidden"><h3>ABA 2 — CONHECIMENTOS SOBRE O 41° BPM</h3>
+<div class="q"><label>1. O que significa a sigla BPM?</label><input name="bpm" required></div>
+<div class="q"><label>2. Qual é a principal função de um policial militar?</label><textarea name="funcao" required></textarea></div>
+<div class="q"><label>3. O que significa hierarquia militar?</label><textarea name="hierarquia" required></textarea></div>
+<div class="q"><label>4. O que significa disciplina dentro de uma corporação?</label><textarea name="disciplina" required></textarea></div>
+<div class="q"><label>5. Como um policial deve se comportar durante uma abordagem no RP?</label><textarea name="abordagem" required></textarea></div>
+<div class="q"><label>6. Como deve ser o relacionamento entre superiores e subordinados?</label><textarea name="relacionamento" required></textarea></div>
+<div class="q"><label>7. O que você faria ao receber uma ordem de um superior?</label><textarea name="ordem" required></textarea></div>
+<div class="q"><label>8. Qual é a importância do trabalho em equipe?</label><textarea name="equipe" required></textarea></div>
+<div class="q"><label>9. Como você agiria diante de um conflito entre integrantes da corporação?</label><textarea name="conflito" required></textarea></div>
+<div class="q"><label>10. Por que devemos selecionar você para integrar o 41° BPM?</label><textarea name="selecao" required></textarea></div></div>
+<div class="row"><button type="button" class="alt" id="backStep">VOLTAR</button><button type="button" class="gold" id="nextStep">PRÓXIMA ETAPA</button><button type="submit" class="gold hidden" id="sendForm">ENVIAR INSCRIÇÃO</button></div>
+</form><div id="formMsg"></div></section>
+
+<section id="dashboard" class="panel hidden"><div class="row"><h2>Painel administrativo</h2><button class="alt" style="flex:0" onclick="logout()">SAIR</button></div><p id="welcome"></p><label>Pesquisar por nome, nickname ou e-mail</label><input id="searchInput" placeholder="Digite para pesquisar"><div id="applicationList"></div>
+<div id="adminArea" class="hidden"><hr><h2>Gerenciar administradores</h2><form id="addAdminForm"><label>Nome</label><input name="name" required><label>Usuário</label><input name="username" required minlength="3"><label>Senha (mínimo 12 caracteres)</label><input name="password" type="password" minlength="12" required><button class="gold">ADICIONAR ADMINISTRADOR</button></form><div id="adminMsg"></div><div id="adminList"></div></div>
+<small class="note">Aviso: nesta versão de arquivo único, as informações ficam no armazenamento local deste navegador. Não é um banco de dados online.</small></section>
+</main><footer>41° BPM | NOVA GERAÇÃO RJ — MTA<br>Desenvolvimento: Daselva Studios</footer>
+<script>
+const KEY='41bpm_single_file_v1';
+const $=s=>document.querySelector(s);
+let currentAdmin=null,formStep=1;
+function readDB(){try{return JSON.parse(localStorage.getItem(KEY))||{admins:[],applications:[]}}catch{return {admins:[],applications:[]}}}
+function writeDB(db){localStorage.setItem(KEY,JSON.stringify(db))}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function message(id,text,bad=false){$(id).innerHTML='<div class="notice '+(bad?'error':'')+'">'+escapeHTML(text)+'</div>'}
+function showPage(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));$('#'+id).classList.remove('hidden');window.scrollTo(0,0)}
+function makeId(){return '41BPM-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase()}
+async function hashPassword(password,salt){const data=new TextEncoder().encode(salt+password);const digest=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function validUsername(s){return /^[a-z0-9_.-]{3,30}$/i.test(s)}
+function showLoginOrSetup(){const db=readDB();if(!db.admins.length)showPage('setup');else showPage('login')}
+$('#setupForm').addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(f.password.length<12)return message('#setupMsg','A senha precisa ter pelo menos 12 caracteres.',true);const username=f.username.trim().toLowerCase();if(!validUsername(username))return message('#setupMsg','Use um usuário com pelo menos 3 caracteres: letras, números, ponto, hífen ou underline.',true);const salt=makeId();const db=readDB();db.admins.push({id:makeId(),name:f.name.trim(),username,salt,hash:await hashPassword(f.password,salt),role:'founder'});writeDB(db);message('#setupMsg','Acesso do Fundador criado. Agora entre pelo Login Admin.');e.target.reset();showPage('login')});
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const db=readDB(),a=db.admins.find(x=>x.username===f.username.trim().toLowerCase());if(!a||a.hash!==await hashPassword(f.password,a.salt))return message('#loginMsg','Usuário ou senha incorretos.',true);currentAdmin={id:a.id,name:a.name,username:a.username,role:a.role};await openDashboard()});
+function updateStep(){const first=formStep===1;$('#step1').classList.toggle('hidden',!first);$('#step2').classList.toggle('hidden',first);$('#progressBar').style.width=first?'50%':'100%';$('#nextStep').classList.toggle('hidden',!first);$('#sendForm').classList.toggle('hidden',first);$('#backStep').textContent=first?'VOLTAR':'ETAPA ANTERIOR'}
+function validateStep(step){const box=step===1?$('#step1'):$('#step2');for(const field of box.querySelectorAll('input,textarea,select')){if(!field.checkValidity()){field.reportValidity();field.focus();return false}}return true}
+$('#nextStep').addEventListener('click',()=>{if(validateStep(1)){formStep=2;updateStep();window.scrollTo(0,0)}});
+$('#backStep').addEventListener('click',()=>{if(formStep===2){formStep=1;updateStep();window.scrollTo(0,0)}else showPage('home')});
+$('#applicationForm').addEventListener('submit',e=>{e.preventDefault();if(formStep!==2||!validateStep(2))return;const answers=Object.fromEntries(new FormData(e.target));const db=readDB();const protocol=makeId();db.applications.unshift({id:protocol,answers,createdAt:new Date().toLocaleString('pt-BR')});writeDB(db);e.target.reset();formStep=1;updateStep();message('#formMsg','Inscrição enviada com sucesso! Guarde seu protocolo: '+protocol);window.scrollTo(0,document.body.scrollHeight)});
+async function openDashboard(){showPage('dashboard');$('#welcome').textContent='Conectado como '+currentAdmin.name+' (@'+currentAdmin.username+') — '+(currentAdmin.role==='founder'?'Fundador':'Administrador');$('#adminArea').classList.toggle('hidden',currentAdmin.role!=='founder');renderApplications();if(currentAdmin.role==='founder')renderAdmins()}
+function renderApplications(){const db=readDB(),q=($('#searchInput').value||'').toLowerCase();const list=db.applications.filter(a=>[a.answers.nome,a.answers.nickname,a.answers.email].join(' ').toLowerCase().includes(q));$('#applicationList').innerHTML='<h3>Inscrições recebidas: '+list.length+'</h3>'+list.map(a=>'<article class="item"><b>'+escapeHTML(a.answers.nome)+'</b><br>Nickname: '+escapeHTML(a.answers.nickname)+'<br>E-mail: '+escapeHTML(a.answers.email)+'<br>Protocolo: '+escapeHTML(a.id)+'<br>Enviada: '+escapeHTML(a.createdAt)+'<br><button onclick="viewApplication(\\''+a.id+'\\')">VER RESPOSTAS</button></article>').join('')||'<p>Nenhuma inscrição encontrada.</p>'}
+window.viewApplication=id=>{const a=readDB().applications.find(x=>x.id===id);if(!a)return alert('Inscrição não encontrada.');const w=window.open('','_blank');if(!w)return alert('Permita abrir nova aba para visualizar as respostas.');w.document.write('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Inscrição</title><style>body{font:16px Arial;padding:20px;max-width:800px;margin:auto}article{padding:12px;border-bottom:1px solid #ddd}b{display:block;margin-bottom:6px;color:#174b35}</style><h2>Inscrição '+escapeHTML(a.id)+'</h2>'+Object.entries(a.answers).map(([k,v])=>'<article><b>'+escapeHTML(k)+'</b>'+escapeHTML(v)+'</article>').join(''));w.document.close()};
+$('#searchInput').addEventListener('input',renderApplications);
+$('#addAdminForm').addEventListener('submit',async e=>{e.preventDefault();if(currentAdmin?.role!=='founder')return;const f=Object.fromEntries(new FormData(e.target)),username=f.username.trim().toLowerCase();if(!validUsername(username))return message('#adminMsg','Nome de usuário inválido.',true);if(f.password.length<12)return message('#adminMsg','A senha precisa ter pelo menos 12 caracteres.',true);const db=readDB();if(db.admins.some(a=>a.username===username))return message('#adminMsg','Esse usuário já existe.',true);const salt=makeId();db.admins.push({id:makeId(),name:f.name.trim(),username,salt,hash:await hashPassword(f.password,salt),role:'admin'});writeDB(db);e.target.reset();message('#adminMsg','Administrador adicionado.');renderAdmins()});
+function renderAdmins(){const db=readDB();$('#adminList').innerHTML='<h3>Administradores cadastrados</h3>'+db.admins.map(a=>'<div class="item">'+escapeHTML(a.name)+' — @'+escapeHTML(a.username)+' ('+escapeHTML(a.role)+') '+(a.role==='founder'?'':'<button onclick="removeAdmin(\\''+a.id+'\\')">REMOVER</button>')+'</div>').join('')}
+window.removeAdmin=id=>{if(currentAdmin?.role!=='founder')return;if(!confirm('Deseja remover este administrador?'))return;const db=readDB();db.admins=db.admins.filter(a=>a.id!==id&&a.role!=='founder');writeDB(db);renderAdmins()};
+function logout(){currentAdmin=null;$('#loginForm').reset();showPage('home')}
+window.logout=logout;
+if(!readDB().admins.length){/* primeiro acesso cria o Fundador */} 
+updateStep();
+</script></body></html>
